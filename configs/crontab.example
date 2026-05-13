@@ -1,0 +1,20 @@
+# Sync vault a cada 2 min (VPS -> GitHub)
+*/2 * * * * /root/agente-NOME/scripts/vault-sync.sh >> /root/agente-NOME/scripts/sync.log 2>&1
+
+# Brief matinal 7h
+0 7 * * * /root/agente-NOME/scripts/proactive-brief.sh
+
+# Revisão noturna 22h
+0 22 * * * /root/agente-NOME/scripts/proactive-night-review.sh
+
+# Weekly review domingo 19h
+0 19 * * 0 /root/agente-NOME/scripts/proactive-weekly-review.sh
+
+# Briefing pré-reunião a cada 15 min
+*/15 * * * * /root/agente-NOME/scripts/pre-meeting-check.sh >> /root/agente-NOME/scripts/pre-meeting.log 2>&1
+
+# Sync Asana 2-via a cada 30 min
+*/30 * * * * /root/agente-NOME/asana/sync-all.sh >> /root/agente-NOME/asana/sync.log 2>&1
+
+# Fireflies a cada 1h (opcional)
+0 * * * * /root/agente-NOME/fireflies/process.sh >> /root/agente-NOME/fireflies/process.log 2>&1

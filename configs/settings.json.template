@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "claude-sonnet-4-6",
+  "permissions": {
+    "allow": [
+      "Read(/root/agente-NOME/vault/**)",
+      "Write(/root/agente-NOME/vault/**)",
+      "Edit(/root/agente-NOME/vault/**)",
+      "Glob(/root/agente-NOME/vault/**)",
+      "Grep(/root/agente-NOME/vault/**)",
+      "WebSearch",
+      "WebFetch",
+      "Bash(date:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(cal-today:*)",
+      "Bash(cal-event:*)",
+      "Bash(cal-add:*)",
+      "Bash(gmail-recent:*)",
+      "Bash(gmail-thread:*)",
+      "Bash(gmail-send:*)",
+      "Bash(asana-create-project:*)",
+      "Bash(asana-add-task:*)",
+      "Bash(proj-list:*)",
+      "Bash(pipeline:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Bash(curl * | sh)",
+      "Bash(wget * | sh)"
+    ]
+  }
+}
